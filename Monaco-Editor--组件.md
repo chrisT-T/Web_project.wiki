@@ -119,7 +119,7 @@ const editor = myEditor.getEditor()
   + 完成对 server 返回的 LSP 语言服务内容的解析，并且通过
 2. vscode-ws-jsonrpc 则负责使用 `websocket` ，以 jsonrpc 的形式实现 LSP 的底层协议
 
-这里的迁移参考了 monaco-languageclient 里面的 [示例](https://github.com/TypeFox/monaco-languageclient/tree/main/packages/examples/client) 。
+这里的实现参考了 monaco-languageclient 里面的 [示例](https://github.com/TypeFox/monaco-languageclient/tree/main/packages/examples/client) 。
 
 > ⚠️ 在后面集成时，这里可能需要单独的一个容器作为 server。
 
@@ -133,4 +133,11 @@ const editor = myEditor.getEditor()
 + Ctrl + 点击跳转
 + 等等等等，TBD
 
+## 语法高亮
 
+使用 [TextMate](https://github.com/textmate/textmate) 相关功能替换 Monaco Editor 自带的 [Monarch](https://microsoft.github.io/monaco-editor/monarch.html) 高亮。
+
+参考文章：
+
++ https://ubug.io/blog/workpad-part-5
++ https://programs.team/teach-you-how-to-use-the-vscode-theme-in-monaco-editor.html
