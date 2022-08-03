@@ -52,3 +52,55 @@ def get_current_frame():
 }
 ```
 
+**获取调用栈信息**
+
+```py
+@app.route('/pdb/getstack', methods=['POST'])
+def getStack():
+```
+
+参数：
+```json
+{
+    token: string
+}
+```
+
+返回值: List of string
+
+**获取当前函数名称**
+
+```py
+@app.route('/pdb/getfunc', methods=['POST'])
+def getFunc():
+```
+
+参数：
+```json
+{
+    token: string
+}
+```
+
+返回值: List of string
+
+**开始调试**
+
+```py
+@app.route('/pdb/debug', methods=['POST'])
+def start_debug():
+```
+
+参数：
+```json
+{
+    token: string,
+    filepath: string
+}
+```
+
+**调试结束**
+
+```py
+socketio.emit("pdb_quit", {'token': token}, namespace="/pdb")
+```
