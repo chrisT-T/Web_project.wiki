@@ -1,5 +1,7 @@
 ## Debugger API
 
+使用 POST 请求时，`token` 字段填写 socket.id，初始化 debugger 时，不需要为其分配一个唯一的 token
+
 **执行 PDB 命令**
 
 ```py
