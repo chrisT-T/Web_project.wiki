@@ -1,8 +1,29 @@
-## Debugger API
+## Debug Server 接口
 
-使用 POST 请求时，`token` 字段填写 socket.id，初始化 debugger 时，不需要为其分配一个唯一的 token
+Debug Server 的 API 只由主程序调用，不对前端开放。前端需要调用 Flask 主程序（这部分通过 `import` 的方式，从 `python_debugger.py` 中引入）。
 
-**执行 PDB 命令**
+
+
+使用 POST 请求时，`token` 字段填写 socket.id，初始化 debugger 时，不需要为其分配一个唯一的 token。
+
+所有 POST 请求的格式均为 json。
+
+### 开始调试
+
+```py
+@app.route('/pdb/debug', methods=['POST'])
+def start_debug():
+```
+
+参数：
+```
+{
+    token: string,
+    filepath: string
+}
+```
+
+### 执行 PDB 命令
 
 ```py
 @app.route('/pdb/runcmd', methods=['POST'])
@@ -11,7 +32,7 @@ def runcmd():
 
 参数:
 
-```json
+```
 { 
   token: string, 
   cmd: string 
@@ -19,14 +40,15 @@ def runcmd():
 ```
 
 返回值:
-```json
+```
 {
   runflag: bool
 }
 ```
 表示命令是否被执行，注意不需要输入换行符。
 
-**获取当前 PDB 的信息**
+### 获取当前 PDB 中程序运行栈的信息
+
 ```py
 @app.route('/pdb/curframe', methods=['POST'])
 def get_current_frame():
@@ -34,7 +56,7 @@ def get_current_frame():
 
 参数:
 
-```json
+```
 { 
   token: string, 
 }
@@ -42,7 +64,7 @@ def get_current_frame():
 
 返回值：
 
-```json
+```
 {
     'dirname': string,
     'filename': string,
@@ -54,7 +76,7 @@ def get_current_frame():
 }
 ```
 
-**获取调用栈信息**
+### 获取程序调用栈信息
 
 ```py
 @app.route('/pdb/getstack', methods=['POST'])
@@ -70,7 +92,7 @@ def getStack():
 
 返回值: List of string
 
-**获取当前函数名称**
+### 获取当前函数名称
 
 ```py
 @app.route('/pdb/getfunc', methods=['POST'])
@@ -78,7 +100,8 @@ def getFunc():
 ```
 
 参数：
-```json
+
+```
 {
     token: string
 }
@@ -86,22 +109,10 @@ def getFunc():
 
 返回值: List of string
 
-**开始调试**
 
-```py
-@app.route('/pdb/debug', methods=['POST'])
-def start_debug():
-```
+### 调试结束
 
-参数：
-```json
-{
-    token: string,
-    filepath: string
-}
-```
-
-**调试结束**
+调试结束时会有 socketio 的事件
 
 ```py
 socketio.emit("pdb_quit", {'token': token}, namespace="/pdb")
