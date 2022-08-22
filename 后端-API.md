@@ -188,3 +188,27 @@ def moveFile(username):
 + 返回值
   + 格式：json，带键值对`flag`、`message`，flag为true时，message为空；flag为false时，message指出具体错误（如 文件不存在，文件名重复...）
   + 移动成功则json还会返回`path_list`，是一个字典列表，含有该用户所有文件和文件夹路径
+
+### 上传文件
+```python
+@app.route('/api/uploadFile/<username>', methods = ["GET", "POST"])
+def uploadFile(username):
+```
+
++ 参数：
+  + url提供当前用户用户名
+  + 传入参数`src`，表示上传文件将要在后端存储的路径；传入文件`file`
++ 返回值
+  + 格式：json，带键值对`flag`、`message`，flag为true时，msg为"Succeed uploading"；flag为false时，msg为"Failed to upload"
+
+### 下载文件
+```python
+@app.route('/api/downloadFile/<username>', methods = ["GET", "POST"])
+def downloadFile(username):
+```
+
++ 参数：
+  + url提供当前用户用户名
+  + 传入参数`filename`，表示待下载文件在后端存储的路径
++ 返回值
+  + 成功则返回待下载文件；失败返回json，含有键值对`info`，内容为"file no found!"
